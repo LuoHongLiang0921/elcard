@@ -2,6 +2,12 @@
 
 本项目的所有重要变更都会记录在这里。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [Unreleased]
+
+### 文档
+
+- 新增给 AI / AI Agent 的接入说明（现状、浏览器/编程 Agent 用法、prompt 模板、未来 MCP 路线）
+
 ## [0.1.0] - 2026-12-14
 
 首个公开版本。

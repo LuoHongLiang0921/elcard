@@ -100,9 +100,20 @@ npm run build:single # 重新生成 release/elcard.html
 | --- | --- |
 | ![工具条](docs/screenshots/zoom-bar.png) | ![编辑结果](docs/screenshots/edit-result.png) |
 
+## 给 AI / AI Agent
+
+当前项目没有 MCP server、HTTP API 或账号系统：
+
+- **浏览器型 Agent**：直接打开线上版，按页面操作；可用本文档中的 prompt 和界面速查
+- **编程 Agent**（Claude Code、Codex、Cursor、Copilot）：打开仓库并阅读 README / CONTRIBUTING / 架构文档
+- **工具调用 / 自定义 GPT / Claude connector**：需要未来新增 MCP 或 HTTP 服务，当前不可用
+
+详细边界、可直接复制的 prompt、UI 操作速查和 MCP 路线见 [AI 接入说明](docs/AI-INTEGRATION.md)。
+
 ## 文档
 
 - [使用说明（图文）](docs/USER-GUIDE.md)
+- [给 AI / AI Agent 的接入说明](docs/AI-INTEGRATION.md)
 - [贡献指南](CONTRIBUTING.md)
 - [行为准则](CODE_OF_CONDUCT.md)
 - [安全策略](SECURITY.md)
@@ -186,5 +197,7 @@ ELCard is a local-first, browser-based coloring app. Choose a built-in card or i
 - **Online**: open <https://luohongliang0921.github.io/elcard/>.
 - **Local one-click**: install Node.js 22, then double-click `start.command` (macOS) or `start.bat` (Windows), or run `./start.sh`.
 - **No install**: download [the latest single-file release](https://github.com/LuoHongLiang0921/elcard/releases/latest/download/elcard.html) and open it in Chrome/Edge.
+
+For AI / AI-agent usage and boundaries, see [docs/AI-INTEGRATION.md](docs/AI-INTEGRATION.md) (Chinese).
 
 See [docs/USER-GUIDE.md](docs/USER-GUIDE.md) for the full guide (Chinese).
