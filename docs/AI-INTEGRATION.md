@@ -25,7 +25,7 @@ ELCard 是一个纯前端、纯本地的画卡应用，**没有后端、没有 A
 > 最快的用法：把下面这段发给有浏览器/电脑操作能力的 AI：
 >
 > ```text
-> 请先阅读 https://raw.githubusercontent.com/LuoHongLiang0921/elcard/main/docs/AI-INTEGRATION.md
+> 请先阅读 https://github.com/LuoHongLiang0921/elcard/blob/main/docs/AI-INTEGRATION.md
 > 然后打开 https://luohongliang0921.github.io/elcard/ ，按其中的“浏览器型 Agent”流程操作。
 > ```
 
@@ -295,6 +295,12 @@ GitHub Pages 只托管静态 HTML/JS/CSS。工具调用需要另一端暴露函�
 **问：如何把本说明交给 AI？**
 
 把下面这个地址发给它：
+
+```text
+https://github.com/LuoHongLiang0921/elcard/blob/main/docs/AI-INTEGRATION.md
+```
+
+如果它需要原始 Markdown 文件，也可以使用：
 
 ```text
 https://raw.githubusercontent.com/LuoHongLiang0921/elcard/main/docs/AI-INTEGRATION.md
