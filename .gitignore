@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.npm-cache/
+.DS_Store
+*.log
+.idea/
+.vscode/
+*.tsbuildinfo
+.env.local

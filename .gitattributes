@@ -1,0 +1,7 @@
+* text=auto
+*.png binary
+*.jpg binary
+*.webp binary
+start.bat text eol=crlf
+start.command text eol=lf
+start.sh text eol=lf
