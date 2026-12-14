@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 使用说明 / User guide
+    url: https://github.com/LuoHongLiang0921/elcard/blob/main/docs/USER-GUIDE.md
+    about: 调色、画笔、块涂、版本、导入、线稿编辑等操作说明
+  - name: 安全漏洞报告 / Security
+    url: https://github.com/LuoHongLiang0921/elcard/security/policy
+    about: 请按 SECURITY.md 私下报告，不要贴出漏洞细节

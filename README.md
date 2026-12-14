@@ -7,8 +7,13 @@ A local-first, browser-based coloring app. Pick a built-in card or import your o
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![Node](https://img.shields.io/badge/Node-20.19%2B%20%7C%2022.12%2B-3c873a)
 ![React](https://img.shields.io/badge/React-19-61dafb)
+[![CI](https://github.com/LuoHongLiang0921/elcard/actions/workflows/ci.yml/badge.svg)](https://github.com/LuoHongLiang0921/elcard/actions/workflows/ci.yml)
+[![Deploy to GitHub Pages](https://github.com/LuoHongLiang0921/elcard/actions/workflows/deploy.yml/badge.svg)](https://github.com/LuoHongLiang0921/elcard/actions/workflows/deploy.yml)
+[![Latest release](https://img.shields.io/github/v/release/LuoHongLiang0921/elcard?display_name=tag)](https://github.com/LuoHongLiang0921/elcard/releases)
 
 仓库：<https://github.com/LuoHongLiang0921/elcard>
+
+[在线体验](https://luohongliang0921.github.io/elcard/) · [最新 Release](https://github.com/LuoHongLiang0921/elcard/releases) · [下载最新单文件版](https://github.com/LuoHongLiang0921/elcard/releases/latest/download/elcard.html)
 
 ![创作台](docs/screenshots/studio.png)
 
@@ -16,7 +21,7 @@ A local-first, browser-based coloring app. Pick a built-in card or import your o
 
 ### 方式一：在线版（GitHub Pages）
 
-仓库已配置 GitHub Pages 自动部署工作流。如果 Pages 尚未开启，请进入 **Settings → Pages → Build and deployment**，把 Source 设为 **GitHub Actions**；开启后推送 `main` 会自动构建部署。
+仓库通过 GitHub Actions 自动部署到 GitHub Pages，推送 `main` 后更新。
 
 访问地址：
 
@@ -42,7 +47,7 @@ https://luohongliang0921.github.io/elcard/
 
 ### 方式三：免安装单文件版
 
-直接下载 [`release/elcard.html`](release/elcard.html)，用 Chrome 或 Edge 打开即可，不需要 Node.js、不需要联网。
+从 [最新 Release](https://github.com/LuoHongLiang0921/elcard/releases/latest/download/elcard.html) 下载 `elcard.html`（仓库内也有 [`release/elcard.html`](release/elcard.html)），用 Chrome 或 Edge 打开即可，不需要 Node.js、不需要联网。
 
 - 已在 Chrome 下验证：打开、绘制、保存版本、刷新恢复均正常
 - 部分浏览器会限制 `file://` 页面的本地存储；如遇存储提示，请改用方式一或方式二
@@ -98,6 +103,11 @@ npm run build:single # 重新生成 release/elcard.html
 ## 文档
 
 - [使用说明（图文）](docs/USER-GUIDE.md)
+- [贡献指南](CONTRIBUTING.md)
+- [行为准则](CODE_OF_CONDUCT.md)
+- [安全策略](SECURITY.md)
+- [变更日志](CHANGELOG.md)
+- [第三方许可](THIRD_PARTY_NOTICES.md)
 - [需求与技术方案](docs/01-requirements-and-tech-plan.md)
 - [发布到 GitHub 指南](docs/PUBLISHING.md)
 
@@ -146,7 +156,7 @@ npm run build:single
 npm run smoke:single    # 免安装单文件版
 ```
 
-`npm run screenshots` 可重新生成文档截图。
+`npm run screenshots` 可重新生成文档截图。CI 会运行构建、单文件版和四个浏览器冒烟测试；Release 工作流会在推送 `v*` 标签时自动构建并上传单文件。
 
 ## 已知限制
 
@@ -161,18 +171,20 @@ npm run smoke:single    # 免安装单文件版
 
 ## 贡献
 
-欢迎提交 Issue / PR。新增功能后请至少运行 `npm run build` 和相关冒烟脚本，并把新的界面截图更新到 `docs/screenshots/`。
+欢迎提交 Issue / PR。开始前请阅读 [贡献指南](CONTRIBUTING.md) 和 [行为准则](CODE_OF_CONDUCT.md)。新增功能后请至少运行 `npm run build` 和相关冒烟脚本，并把新的界面截图更新到 `docs/screenshots/`。
 
 ## 许可
 
 [MIT](LICENSE)
 
+第三方依赖许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
 ## English
 
 ELCard is a local-first, browser-based coloring app. Choose a built-in card or import your own PNG/JPG/WebP line art, color with a brush or bucket fill, zoom and pan, save versioned snapshots, and export PNG. Everything stays in your browser (IndexedDB); no account or server.
 
-- **Online**: enable GitHub Pages (Source: GitHub Actions), then open <https://luohongliang0921.github.io/elcard/>.
+- **Online**: open <https://luohongliang0921.github.io/elcard/>.
 - **Local one-click**: install Node.js 22, then double-click `start.command` (macOS) or `start.bat` (Windows), or run `./start.sh`.
-- **No install**: open [`release/elcard.html`](release/elcard.html) in Chrome/Edge.
+- **No install**: download [the latest single-file release](https://github.com/LuoHongLiang0921/elcard/releases/latest/download/elcard.html) and open it in Chrome/Edge.
 
 See [docs/USER-GUIDE.md](docs/USER-GUIDE.md) for the full guide (Chinese).

@@ -10,6 +10,10 @@ if (!fs.existsSync(file)) {
   process.exit(1);
 }
 
+const html = fs.readFileSync(file, 'utf8');
+assert.ok(html.includes('Third-party notices'), '单文件应包含第三方许可声明');
+assert.ok(html.includes('MIT License'), '单文件应包含许可证文本');
+
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const page = await browser.newPage({ viewport: { width: 1440, height: 960 } });
 const errors = [];

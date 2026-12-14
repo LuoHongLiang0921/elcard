@@ -77,22 +77,44 @@ https://luohongliang0921.github.io/elcard/
 
 如果不想在仓库里提交构建产物，可以把 `release/` 加入 `.gitignore`，只依赖 Pages 上的单文件；但这样别人不能直接从仓库下载。
 
-## 5. 创建 Release（可选，推荐）
+## 5. 创建 Release
 
-可以把单文件挂到 Release，给不方便克隆仓库的人直接下载：
+仓库内置 Release 工作流（`.github/workflows/release.yml`）。推送 `v*` 标签会自动：
+
+- 构建并验证 `release/elcard.html`
+- 创建 GitHub Release
+- 把单文件作为 Release 资产上传
+- 自动生成 Release Notes
 
 ```bash
-gh release create v0.1.0 release/elcard.html \
-  --title "ELCard v0.1.0" \
-  --notes "首个公开版本：内置画卡、导入画卡、线稿编辑、版本、块涂、缩放、导出。"
+git tag v0.1.0
+git push origin v0.1.0
 ```
 
-## 6. 仓库信息建议
+之后每次发版只需更新 `package.json` 版本并推送新标签，例如 `v0.2.0`。
 
-- Description：`纯前端电子画卡：涂色、块涂、画卡导入、线稿编辑、版本与导出`
-- Topics：`coloring`、`drawing`、`canvas`、`react`、`typescript`、`offline`、`indexeddb`
-- Website：填写 Pages 地址
-- 勾选 **Settings → Features → Issues**
+也可以在 GitHub 的 Release 页面附上说明。若想手动执行：
+
+```bash
+gh release create v0.1.0 release/elcard.html --title "ELCard v0.1.0" --generate-notes
+```
+
+## 6. 仓库信息与设置
+
+在仓库首页 **About** 右侧的齿轮填写：
+
+- Description：`纯前端、纯本地的电子画卡：画笔/块涂、画卡导入与线稿编辑、版本回溯、PNG 导出。Local-first browser coloring app.`
+- Topics：`coloring-book`、`drawing-app`、`canvas`、`react`、`typescript`、`vite`、`indexeddb`、`local-first`、`offline-first`
+- Website：`https://luohongliang0921.github.io/elcard/`
+- Social preview：`docs/screenshots/studio.png`
+
+其他设置：
+
+- **Settings → Features**：确认 Issues 已开启；Discussions 按需开启；Wiki、Projects 不用则关闭
+- **Settings → Code security and analysis**：开启 Dependabot alerts、Dependabot security updates；公开仓库还可按需开启 Secret scanning / Push protection
+- **Settings → Security**：开启 Private vulnerability reporting（`SECURITY.md` 的私下报告入口依赖它）
+- **Settings → Pages**：Source 必须是 GitHub Actions
+- **Settings → Rules / Branches**：CI 稳定后，可为 `main` 要求 PR 和 CI 状态检查，并禁止强推
 
 ## 7. 关于数据与地址
 
@@ -113,6 +135,9 @@ gh release create v0.1.0 release/elcard.html \
 - [ ] 移动到缩放工具条、刷新恢复、复位正常
 - [ ] 手机宽度下布局可用
 - [ ] Pages 的 `/elcard.html` 能下载并打开
+- [ ] CI 中的单文件版和四个浏览器冒烟测试都通过
+- [ ] 标签 `v0.1.0` 已创建，Release 中能下载 `elcard.html`
+- [ ] Issue 模板和 PR 模板显示正常
 
 ## 9. 更新发布
 
@@ -126,11 +151,27 @@ git commit -m "feat: ..."
 git push
 ```
 
-Pages 会随 `main` 自动重新部署。若改了界面，记得重新生成 `docs/screenshots/`。
+CI 会运行构建、单文件版和浏览器冒烟测试；Pages 会随 `main` 自动重新部署。若改了界面，记得重新生成 `docs/screenshots/`。
+
+发版：
+
+```bash
+# 修改 package.json 中的 version，并更新 CHANGELOG.md
+npm run build
+npm run build:single
+git add .
+git commit -m "chore(release): v0.2.0"
+git push
+git tag v0.2.0
+git push origin v0.2.0
+```
+
+标签推送后 Release 工作流会自动创建 Release 并上传单文件。
 
 ## 10. 安全与维护
 
 - 项目没有后端、没有密钥，也没有用户数据上传
-- 第三方依赖的安全公告可以通过 GitHub Dependabot 关注
+- `.github/dependabot.yml` 已配置 npm 与 GitHub Actions 的每周更新
+- 第三方依赖的安全公告可以通过 GitHub Dependabot 关注，并在 Settings 中开启 security updates
 - 升级依赖后请至少运行 `npm run build` 和浏览器冒烟脚本
-- 保留 MIT 许可证中的版权与许可声明
+- 保留 MIT 许可证与 `THIRD_PARTY_NOTICES.md` 中的许可声明
